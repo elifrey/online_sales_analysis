@@ -1,5 +1,8 @@
+import random
+
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 manager = ProductManager()
 
@@ -13,3 +16,13 @@ print("\nAll products:")
 manager.display_products()
 
 print(f"\nTotal inventory value: {manager.total_inventory_value():.2f} RSD")
+
+# Cart: add three random products from the available products
+cart = Cart()
+print()
+for product in random.sample(manager.products, 3):
+    cart.add_to_cart(product)
+
+print()
+cart.display_cart()
+print(f"Total to pay: {cart.calculate_total():.2f} RSD")
