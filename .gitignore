@@ -1,0 +1,10 @@
+# Sensitive configuration (API keys, passwords)
+config.json
+
+# Python cache
+__pycache__/
+
+# Screenshots made for the instructor
+*.png
+*.jpg
+screenshots/
