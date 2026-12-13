@@ -20,3 +20,13 @@ class ProductManager:
     def total_inventory_value(self):
         """Return the total value of all products (price x quantity)."""
         return sum(product.price * product.quantity for product in self.products)
+
+    def remove_product(self, name):
+        """Remove a product from the list by its name."""
+        for product in self.products:
+            if product.name == name:
+                self.products.remove(product)
+                print(f"Removed: {name}")
+                return True
+        print(f"Product '{name}' was not found.")
+        return False
